@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temps de service</title>
 <meta name="claude:search" content="Chronomètre de service en restauration rapide, pour téléphone. Un bouton par étape : commande prise, bump chaud, assemblage froid, commande remise, remise au SAT. Compare le temps bumpé au temps réel, avec historique, moyennes et reset.">
+<meta name="theme-color" content="#14663f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f2,#141815);--card:light-dark(#fff,#1f2521);--ink:light-dark(#1b211d,#eef2ee);--mut:light-dark(#5c665f,#a3aea6);--line:light-dark(#d6dbd6,#38413b);--go:light-dark(#14663f,#5fcf97);--goink:light-dark(#fff,#0c1a12);--end:light-dark(#b23a12,#ff9a6e);--bad:light-dark(#a8231b,#ff8f85)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -115,4 +119,5 @@ $('csv').onclick=async()=>{
   $('csv').textContent=m;setTimeout(()=>$('csv').textContent='Copier pour Excel',1500);
 };
 render();setInterval(tick,250);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
